@@ -1,0 +1,44 @@
+name: muciriz_staff
+description: "Muciriz Staff Internal Operations Portal - Pure Flutter Application"
+publish_to: 'none'
+version: 1.0.4+9
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.1.0
+  intl: ^0.19.0
+  http: ^1.2.0
+  shared_preferences: ^2.2.2
+  http_parser: ^4.0.2
+  image_picker: ^1.0.7
+  firebase_core: ^4.13.0
+  firebase_messaging: ^16.5.0
+  flutter_ringtone_player: ^4.0.0+4
+  vibration: ^3.1.8
+  geolocator: ^13.0.1
+  url_launcher: ^6.3.2
+  flutter_local_notifications: ^22.3.2
+  alarm_controller:
+    path: plugins/alarm_controller
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/stafflogo.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/images/

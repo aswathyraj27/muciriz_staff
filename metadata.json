@@ -1,0 +1,6 @@
+{
+  "name": "Muciriz Staff",
+  "description": "Internal operations management application for Muciriz staff (Pure Flutter / Dart), featuring orders, shop sales, profile, settings, product approval submissions, and purchase logs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
