@@ -228,7 +228,7 @@ class _InventoryScreenState extends State<InventoryScreen> with SingleTickerProv
 
       await widget.apiService.createProcurementPurchase(
         productId: _selectedProductId!,
-        locationIds: _isGlobalBranch ? 'global' : _selectedBranches.toList(),
+        locationIds: _selectedBranches.toList(),
         purchaseRate: cost,
         quantityPurchased: qty,
         supplierName: 'Supply Procurement',
@@ -502,46 +502,73 @@ class _InventoryScreenState extends State<InventoryScreen> with SingleTickerProv
                             letterSpacing: 0.5,
                           ),
                         ),
-                        const SizedBox(height: 8),                        // Box containing only the staff's belonged branch
+                        const SizedBox(height: 8),                        // Target Branches restricted strictly to assigned locations
                         Container(
-                          padding: const EdgeInsets.all(12),
+                          padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
                             border: Border.all(color: AppTheme.borderGrey),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Builder(
-                            builder: (context) {
-                              final loc = widget.locations.firstWhere(
-                                (l) => l['id']?.toString() == widget.activeLocationId,
-                                orElse: () => <String, dynamic>{},
-                              );
-                              final locName = loc.isNotEmpty
-                                  ? (loc['name']?.toString() ?? 'My Branch')
-                                  : 'My Branch';
-                              
-                              return Row(
-                                children: [
-                                  Checkbox(
-                                    value: true,
-                                    onChanged: null, // Disabled so it's always checked
-                                    activeColor: AppTheme.primaryTeal,
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      locName,
-                                      style: const TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.bold,
-                                        color: AppTheme.darkText,
+                          child: widget.locations.length <= 1
+                              ? Builder(
+                                  builder: (context) {
+                                    final loc = widget.locations.isNotEmpty
+                                        ? widget.locations.first
+                                        : <String, dynamic>{};
+                                    final locName = loc['name']?.toString() ?? 'My Branch';
+                                    return Row(
+                                      children: [
+                                        Checkbox(
+                                          value: true,
+                                          onChanged: null,
+                                          activeColor: AppTheme.primaryTeal,
+                                        ),
+                                        Expanded(
+                                          child: Text(
+                                            locName,
+                                            style: const TextStyle(
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.bold,
+                                              color: AppTheme.darkText,
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                )
+                              : Column(
+                                  children: widget.locations.map((loc) {
+                                    final locId = loc['id']?.toString() ?? '';
+                                    final locName = loc['name']?.toString() ?? 'Branch';
+                                    final isChecked = _selectedBranches.contains(locId);
+                                    return CheckboxListTile(
+                                      dense: true,
+                                      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                                      activeColor: AppTheme.primaryTeal,
+                                      value: isChecked,
+                                      title: Text(
+                                        locName,
+                                        style: const TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppTheme.darkText,
+                                        ),
                                       ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                ],
-                              );
-                            }
-                          ),
+                                      onChanged: (val) {
+                                        setModalState(() {
+                                          if (val == true) {
+                                            _selectedBranches.add(locId);
+                                          } else {
+                                            _selectedBranches.remove(locId);
+                                          }
+                                        });
+                                      },
+                                    );
+                                  }).toList(),
+                                ),
                         ),
                         const SizedBox(height: 24),
 

@@ -80,7 +80,7 @@ class _MainNavigationWrapperState extends State<MainNavigationWrapper> with Widg
   bool _isLoading = true;
   bool _isAuthenticated = false;
   String _currentScreen = 'login';
-  String _activeTab = 'orders';
+  String _activeTab = 'menu';
   String _registerOrderBackScreen = 'menu';
   bool _isPunchedIn = false;
   bool _isCheckingPunchStatus = true;
@@ -789,15 +789,21 @@ class _MainNavigationWrapperState extends State<MainNavigationWrapper> with Widg
           },
           onStartShopSale: () => setState(() => _currentScreen = 'shop-sale'),
           onRefresh: _reloadData,
+          onBack: () => setState(() {
+            _currentScreen = 'menu';
+            _activeTab = 'menu';
+          }),
         );
         break;
 
       case 'menu':
         bodyContent = MenuScreen(
+          onOpenOrders: () => setState(() => _currentScreen = 'orders'),
           onStartShopSale: () => setState(() => _currentScreen = 'shop-sale'),
           onOpenMiscPurchases: () => setState(() => _currentScreen = 'misc-purchases'),
           onOpenInventory: () => setState(() => _currentScreen = 'inventory'),
           onOpenAddProduct: () => setState(() => _currentScreen = 'add-product'),
+          onOpenSettings: () => setState(() => _currentScreen = 'settings'),
         );
         break;
 
@@ -873,7 +879,13 @@ class _MainNavigationWrapperState extends State<MainNavigationWrapper> with Widg
         break;
 
       case 'settings':
-        bodyContent = SettingsScreen(onLogout: _onLogout);
+        bodyContent = SettingsScreen(
+          onLogout: _onLogout,
+          onBack: () => setState(() {
+            _currentScreen = 'menu';
+            _activeTab = 'menu';
+          }),
+        );
         break;
 
       case 'misc-purchases':
@@ -961,10 +973,8 @@ class _MainNavigationWrapperState extends State<MainNavigationWrapper> with Widg
     }
 
     final bool showBottomNav = _isPunchedIn && [
-      'orders',
       'menu',
       'profile',
-      'settings',
     ].contains(_currentScreen);
 
     return Listener(

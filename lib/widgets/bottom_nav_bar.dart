@@ -12,14 +12,10 @@ class BottomNavBar extends StatelessWidget {
 
   int _getSelectedIndex() {
     switch (activeTab) {
-      case 'orders':
-        return 0;
       case 'menu':
-        return 1;
+        return 0;
       case 'profile':
-        return 2;
-      case 'settings':
-        return 3;
+        return 1;
       default:
         return 0;
     }
@@ -31,19 +27,12 @@ class BottomNavBar extends StatelessWidget {
       type: BottomNavigationBarType.fixed,
       currentIndex: _getSelectedIndex(),
       onTap: (index) {
-        if (index == 0) onSelectTab('orders');
-        if (index == 1) onSelectTab('menu');
-        if (index == 2) onSelectTab('profile');
-        if (index == 3) onSelectTab('settings');
+        if (index == 0) onSelectTab('menu');
+        if (index == 1) onSelectTab('profile');
       },
       selectedItemColor: const Color(0xFF00626A),
       unselectedItemColor: const Color(0xFF3E494A),
       items: const [
-        BottomNavigationBarItem(
-          icon: Icon(Icons.list_alt),
-          activeIcon: Icon(Icons.list_alt, color: Color(0xFF00626A)),
-          label: 'Orders',
-        ),
         BottomNavigationBarItem(
           icon: Icon(Icons.grid_view_outlined),
           activeIcon: Icon(Icons.grid_view, color: Color(0xFF00626A)),
@@ -53,11 +42,6 @@ class BottomNavBar extends StatelessWidget {
           icon: Icon(Icons.person_outline),
           activeIcon: Icon(Icons.person, color: Color(0xFF00626A)),
           label: 'Profile',
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.settings_outlined),
-          activeIcon: Icon(Icons.settings, color: Color(0xFF00626A)),
-          label: 'Settings',
         ),
       ],
     );

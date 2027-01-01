@@ -11,6 +11,7 @@ class OrdersListScreen extends StatefulWidget {
   final Function(OrderModel order) onSelectOrder;
   final VoidCallback onStartShopSale;
   final Future<void> Function() onRefresh;
+  final VoidCallback? onBack;
 
   const OrdersListScreen({
     Key? key,
@@ -22,6 +23,7 @@ class OrdersListScreen extends StatefulWidget {
     required this.onSelectOrder,
     required this.onStartShopSale,
     required this.onRefresh,
+    this.onBack,
   }) : super(key: key);
 
   @override
@@ -121,6 +123,12 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: widget.onBack != null
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: widget.onBack,
+              )
+            : null,
         title: Row(
           children: [
             Container(

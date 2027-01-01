@@ -2,22 +2,34 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
 class MenuScreen extends StatelessWidget {
+  final VoidCallback onOpenOrders;
   final VoidCallback onStartShopSale;
   final VoidCallback onOpenMiscPurchases;
   final VoidCallback onOpenInventory;
   final VoidCallback onOpenAddProduct;
+  final VoidCallback onOpenSettings;
 
   const MenuScreen({
     Key? key,
+    required this.onOpenOrders,
     required this.onStartShopSale,
     required this.onOpenMiscPurchases,
     required this.onOpenInventory,
     required this.onOpenAddProduct,
+    required this.onOpenSettings,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     final List<Map<String, dynamic>> menuItems = [
+      {
+        'title': 'Orders',
+        'subtitle': 'View & manage orders',
+        'icon': Icons.list_alt_outlined,
+        'color': const Color(0xFFE0F2F1),
+        'iconColor': AppTheme.primaryTeal,
+        'action': onOpenOrders,
+      },
       {
         'title': 'Shop Sale',
         'subtitle': 'Counter sale checkout',
@@ -49,6 +61,14 @@ class MenuScreen extends StatelessWidget {
         'color': const Color(0xFFFCE4EC),
         'iconColor': Colors.pink.shade700,
         'action': onOpenAddProduct,
+      },
+      {
+        'title': 'Profile Settings',
+        'subtitle': 'Alerts, legal & preferences',
+        'icon': Icons.settings_outlined,
+        'color': const Color(0xFFE3F2FD),
+        'iconColor': Colors.blue.shade700,
+        'action': onOpenSettings,
       },
     ];
 

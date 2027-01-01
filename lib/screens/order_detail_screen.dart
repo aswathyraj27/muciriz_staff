@@ -684,21 +684,51 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                           ),
                         ),
                         const SizedBox(height: 8),
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              children: [
-                                _buildInfoRow(Icons.person, 'Customer', order.customerName),
-                                const Divider(height: 20),
-                                _buildInfoRow(Icons.phone, 'Phone', order.phone),
-                                const Divider(height: 20),
-                                _buildInfoRow(Icons.location_on, 'Address', '${order.addressLine1}${order.addressLine2.isNotEmpty ? ", ${order.addressLine2}" : ""}'),
-                                const Divider(height: 20),
-                                _buildInfoRow(Icons.payment, 'Payment Method', order.paymentMethod),
-                              ],
+                        Column(
+                          children: [
+                            _buildInfoTile(Icons.person, 'Customer', order.customerName),
+                            const SizedBox(height: 8),
+                            _buildInfoTile(
+                              Icons.phone,
+                              'Phone (Tap to open WhatsApp)',
+                              order.phone,
+                              trailingIcon: Icons.chat_outlined,
+                              onTap: () async {
+                                final digits = order.phone.replaceAll(RegExp(r'[^\d]'), '');
+                                if (digits.isEmpty) return;
+                                final waNumber = digits.length == 10 ? '91$digits' : digits;
+                                final uri = Uri.parse('https://wa.me/$waNumber');
+                                try {
+                                  bool launched = false;
+                                  if (await canLaunchUrl(uri)) {
+                                    launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                  }
+                                  if (!launched) {
+                                    launched = await launchUrl(uri, mode: LaunchMode.platformDefault);
+                                  }
+                                  if (!launched && mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(content: Text('Could not open WhatsApp.')),
+                                    );
+                                  }
+                                } catch (e) {
+                                  if (mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(content: Text('Could not open WhatsApp: $e')),
+                                    );
+                                  }
+                                }
+                              },
                             ),
-                          ),
+                            const SizedBox(height: 8),
+                            _buildInfoTile(
+                              Icons.location_on,
+                              'Address',
+                              '${order.addressLine1}${order.addressLine2.isNotEmpty ? ", ${order.addressLine2}" : ""}',
+                            ),
+                            const SizedBox(height: 8),
+                            _buildInfoTile(Icons.payment, 'Payment Method', order.paymentMethod),
+                          ],
                         ),
                         const SizedBox(height: 20),
                         Row(
@@ -1165,33 +1195,63 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
     );
   }
 
-  Widget _buildInfoRow(IconData icon, String label, String value) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 20, color: const Color(0xFF00626A)),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildInfoTile(
+    IconData icon,
+    String label,
+    String value, {
+    IconData? trailingIcon,
+    VoidCallback? onTap,
+  }) {
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.grey.shade200),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(
-                label,
-                style: const TextStyle(fontSize: 12, color: Color(0xFF3E494A)),
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF00626A).withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(icon, size: 18, color: const Color(0xFF00626A)),
               ),
-              const SizedBox(height: 2),
-              Text(
-                value,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF0B1C30),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: const TextStyle(fontSize: 11.5, color: Color(0xFF3E494A)),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      value,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: onTap != null ? const Color(0xFF00626A) : const Color(0xFF0B1C30),
+                      ),
+                    ),
+                  ],
                 ),
               ),
+              if (trailingIcon != null)
+                Icon(trailingIcon, size: 18, color: const Color(0xFF16A34A)),
             ],
           ),
         ),
-      ],
+      ),
     );
   }
 

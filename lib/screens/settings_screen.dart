@@ -8,10 +8,12 @@ import '../theme/app_theme.dart';
 
 class SettingsScreen extends StatefulWidget {
   final VoidCallback onLogout;
+  final VoidCallback? onBack;
 
   const SettingsScreen({
     super.key,
     required this.onLogout,
+    this.onBack,
   });
 
   @override
@@ -146,6 +148,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: widget.onBack != null
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: widget.onBack,
+              )
+            : null,
         title: const Text('Settings'),
       ),
       body: ListView(
@@ -523,7 +531,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 48),
           Center(
             child: Text(
-              'Staff App v1.0.0 (Build 8)',
+              'Staff App v1.0.5 (Build 10)',
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
